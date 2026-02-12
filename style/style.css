@@ -1,0 +1,347 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0; /* Réinitialisation des marges */
+    padding: 0; /* Réinitialisation des marges */
+}
+
+.container {
+    margin-top: 50px;
+    display: flex; /* Utilisation de flexbox */
+    justify-content: space-between; /* Les éléments seront espacés uniformément */
+    flex-wrap: wrap; /* Les éléments passeront à la ligne si l'espace est insuffisant */
+}
+
+.roulette-container {
+    display: flex; /* Utilisation de flexbox */
+    align-items: center; /* Centrer verticalement les éléments */
+    flex-grow: 1; /* Permettre à cet élément de grandir pour remplir l'espace restant */
+    justify-content: space-between;
+}
+
+.roulette {
+    width: 300px; /* 40% de la largeur du conteneur parent */
+    height: 300px; /* Hauteur fixe pour la roulette */
+    margin-right: 10px; /* Marge à droite pour l'espacement */
+    border: 2px solid black; /* Ajout d'une bordure à la roulette */
+    border-radius: 50%; /* Bordure arrondie pour la roulette */
+    position: relative; /* Position relative pour le positionnement absolu de la balle */
+    flex: 1;
+}
+
+.ball {
+    width: 20px;
+    height: 20px;
+    background-color: red;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+.numbers {
+    width: 30%; /* 30% de la largeur du conteneur parent */
+    max-width: 150px; /* Limiter la largeur maximale */
+    text-align: center;
+    flex: 2;
+}
+
+
+.choices {
+    flex: 2;
+}
+
+.controls {
+    width: 100%; /* Prendra toute la largeur disponible */
+    margin-top: 20px;
+}
+
+
+/* Conteneur des sélections */
+.selected-bets {
+    flex: 1;
+    margin-left: 20px; /* Espace entre les sections */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f9f9f9;
+}
+
+.selected-bets h2 {
+    text-align: center;
+}
+
+.selected-bets ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.selected-bets ul li {
+    margin: 5px 0;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+}
+
+
+
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #007bff;
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    margin-top: 20px;
+}
+
+.form-group {
+    margin-top: 20px;
+}
+
+@media screen and (max-width: 768px) {
+    .container {
+        flex-direction: column; /* Passe à une disposition en colonne sur les écrans plus petits */
+        align-items: center; /* Centre les éléments horizontalement */
+    }
+}
+
+
+/* Styles pour le tableau de paris */
+.betting-table {
+    margin-top: 20px;
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+}
+.betting-table td {
+    border-radius: 7px;
+    border: 2px solid white;
+    padding: 10px;
+    text-align: center;
+    cursor: pointer;
+    color: white;
+    vertical-align: center;
+
+    /* Ajout de la double bordure */
+    box-shadow: 3px 3px 3px 3px white;
+
+
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+
+.color-choice, .parity-choice, .split-choice, .col-choice {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+}
+
+.color-box, .parity-box, .split-box, .third-box, .col-box {
+    width: 75px;
+    height: 50px;
+    cursor: pointer;
+    border-radius: 10px;
+    margin: 1px;
+
+    -webkit-transition: all 0.5s;
+    -moz-transition: all 0.5s;
+    -o-transition: all 0.5s;
+    transition: all 0.5s;
+}
+
+.color-box.red {
+    background-color: #6E0A20;
+}
+
+.color-box.black {
+    background-color: #202024;
+}
+
+
+.color-box.selected {
+    text-align: center;
+    padding: 2px;
+    border-radius: 10px;
+}
+
+.color-box.red.selected {
+    background-color: #DC143C;
+}
+.color-box.black.selected {
+    background-color: #606063;
+}
+
+.color-box:hover {
+    text-align: center;
+    padding: 2px;
+    border-radius: 10px;
+}
+
+.color-box.red:hover {
+    background-color: #DC143C;
+}
+.color-box.black:hover {
+    background-color: #606063;
+}
+
+.parity-box, .split-box, .third-box, .col-box {
+    background-color: #808082;
+    align-content: center;
+    text-align: center;
+    vertical-align: center;
+    color: white;
+}
+.col-box {
+    border: 2px solid white;
+}
+
+.parity-box.selected, .split-box.selected, .third-box.selected, .col-box.selected {
+    background-color: #404043;
+    text-align: center;
+    padding: 2px;
+    border-radius: 10px;
+}
+
+.parity-box:hover, .split-box:hover, .third-box:hover, .col-box:hover {
+    background-color: #404043;
+    text-align: center;
+    padding: 2px;
+    border-radius: 10px;
+}
+
+
+/* Couleurs de fond de base pour les numéros spécifiques */
+td.num0, td.not01, td.not02 { background-color: #1A691B; }
+td.num1, td.num3, td.num5, td.num7, td.num9, td.num12, td.num14, td.num16, td.num18, td.num19, td.num21, td.num23, td.num25, td.num27, td.num30, td.num32, td.num34, td.num36 {
+    background-color: #6E0A20;
+}
+td.num2, td.num4, td.num6, td.num8, td.num10, td.num11, td.num13, td.num15, td.num17, td.num20, td.num22, td.num24, td.num26, td.num28, td.num29, td.num31, td.num33, td.num35 {
+    background-color: #202024;
+}
+
+td.num0 {
+    text-align: center;
+    vertical-align: center;
+    border-left: none;
+    border-right: none;
+}
+
+td.not01 {
+    border-right: none;
+}
+
+td.not02 {
+    border-left: none;
+}
+
+td.num0:hover, td.not01:hover, td.not02:hover {
+    background-color: #369636;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+td.num0.selected, td.not01.selected, td.not02.selected {
+    background-color: #369636;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+td.num0.hovered, td.not01.hovered, td.not02.hovered {
+    background-color: #369636;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+td.num0.hovered2, td.not01.hovered2, td.not02.hovered2 {
+    background-color: #369636;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+td.num1:hover, td.num3:hover, td.num5:hover, td.num7:hover, td.num9:hover, td.num12:hover, td.num14:hover, td.num16:hover, td.num18:hover, td.num19:hover, td.num21:hover, td.num23:hover, td.num25:hover, td.num27:hover, td.num30:hover, td.num32:hover, td.num34:hover, td.num36:hover {
+    background-color: #DC143C;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+td.num1.selected, td.num3.selected, td.num5.selected, td.num7.selected, td.num9.selected, td.num12.selected, td.num14.selected, td.num16.selected, td.num18.selected, td.num19.selected, td.num21.selected, td.num23.selected, td.num25.selected, td.num27.selected, td.num30.selected, td.num32.selected, td.num34.selected, td.num36.selected {
+    background-color: #DC143C;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+td.num1.hovered, td.num3.hovered, td.num5.hovered, td.num7.hovered, td.num9.hovered, td.num12.hovered, td.num14.hovered, td.num16.hovered, td.num18.hovered, td.num19.hovered, td.num21.hovered, td.num23.hovered, td.num25.hovered, td.num27.hovered, td.num30.hovered, td.num32.hovered, td.num34.hovered, td.num36.hovered {
+    background-color: #FFE660;
+    color: #606063;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+td.num1.hovered2, td.num3.hovered2, td.num5.hovered2, td.num7.hovered2, td.num9.hovered2, td.num12.hovered2, td.num14.hovered2, td.num16.hovered2, td.num18.hovered2, td.num19.hovered2, td.num21.hovered2, td.num23.hovered2, td.num25.hovered2, td.num27.hovered2, td.num30.hovered2, td.num32.hovered2, td.num34.hovered2, td.num36.hovered2 {
+    background-color: #DC143C;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+td.num2:hover, td.num4:hover, td.num6:hover, td.num8:hover, td.num10:hover, td.num11:hover, td.num13:hover, td.num15:hover, td.num17:hover, td.num20:hover, td.num22:hover, td.num24:hover, td.num26:hover, td.num28:hover, td.num29:hover, td.num31:hover, td.num33:hover, td.num35:hover {
+    background-color: #606063;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+td.num2.selected, td.num4.selected, td.num6.selected, td.num8.selected, td.num10.selected, td.num11.selected, td.num13.selected, td.num15.selected, td.num17.selected, td.num20.selected, td.num22.selected, td.num24.selected, td.num26.selected, td.num28.selected, td.num29.selected, td.num31.selected, td.num33.selected, td.num35.selected {
+    background-color: #606063;
+    text-align: center;
+    padding: 12px;
+    border-radius: 10px;
+}
+
+td.num2.hovered, td.num4.hovered, td.num6.hovered, td.num8.hovered, td.num10.hovered, td.num11.hovered, td.num13.hovered, td.num15.hovered, td.num17.hovered, td.num20.hovered, td.num22.hovered, td.num24.hovered, td.num26.hovered, td.num28.hovered, td.num29.hovered, td.num31.hovered, td.num33.hovered, td.num35.hovered {
+    background-color: #FFE660;
+    color: #606063;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+td.num2.hovered2, td.num4.hovered2, td.num6.hovered2, td.num8.hovered2, td.num10.hovered2, td.num11.hovered2, td.num13.hovered2, td.num15.hovered2, td.num17.hovered2, td.num20.hovered2, td.num22.hovered2, td.num24.hovered2, td.num26.hovered2, td.num28.hovered2, td.num29.hovered2, td.num31.hovered2, td.num33.hovered2, td.num35.hovered2 {
+    background-color: #606063;
+    text-align: center;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+
+.result {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 24px;
+    padding: 10px 20px;
+    border-radius: 5px;
+    color: white;
+}
+
+
+.EVEN, .red, .s1TO18, .s1STCOL {
+    margin-left: 50px;
+}
+
+.third-box {
+    margin-left: 10px;
+}
